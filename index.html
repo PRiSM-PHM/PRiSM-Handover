@@ -1,0 +1,234 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PRiSM｜主管交接看板</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1440px;background:#f1f4f7;color:#193249;font:15px/1.6 "Microsoft JhengHei",sans-serif;padding:3%}header{background:#13334b;color:white;padding:24px 4%;border-radius:16px}h1,h3,p{margin:4px 0}small{color:#537186}header small{color:#83ddce;letter-spacing:2px}nav,aside{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0;align-items:center}button,input,select,textarea{font:inherit;padding:7px 11px;background:white;color:inherit;border:1px solid #ccdae3;border-radius:8px;max-width:100%}button{cursor:pointer}button:hover,.on{background:#096f6b;color:white}section,main{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr))}section{grid-template-columns:repeat(4,1fr)}article,section div{padding:18px;background:white;border-radius:12px;border:1px solid #dde6ec}article{border-top:4px solid #547aa2;overflow-wrap:anywhere}b{display:block;font-size:26px}strong{color:#06766e}em{color:#ae481c;font-style:normal}footer{margin-top:14px;border-top:1px solid #e1e8ec;padding-top:10px}dialog{border:none;border-radius:16px;width:560px;color:inherit}dialog::backdrop{background:#102d43aa}label{display:block;margin:7px 0}label>*{display:block;width:100%}textarea{height:75px}#msg{color:#07675e} @media(max-width:700px){section{grid-template-columns:1fr 1fr}h1{font-size:23px}}@media print{nav,aside,button,#msg,.tip{display:none}article{break-inside:avoid}main{display:block}article{margin:10px}body{font-size:12px;padding:0}}
+
+body{background:white;color:#363636;font-family:Arial,"Microsoft JhengHei",sans-serif;max-width:1650px}
+header{background:white;color:#333;padding:0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}h1{font-size:30px}button,input,select,textarea,dialog{border-radius:2px;border-color:#ccc}button:hover,.on{background:#444}nav{border-bottom:1px solid #ddd;padding-bottom:12px}section{gap:0;border:1px solid #ddd}section div{border:0;border-right:1px solid #ddd;border-radius:0;display:flex;align-items:center;justify-content:space-between;padding:8px 18px}b{font-size:22px}h2{margin:20px 0 0;font-size:24px}small,#msg,strong,em,.tip,#summary{color:#666;font-size:13px}main{grid-template-columns:1fr 1fr 2.22fr 1fr;gap:2.9%;border:1px solid #ccc;padding:2%;align-items:stretch}fieldset{min-width:0;margin:0;border:1px solid #ccc;padding:10px;position:relative}legend{font-weight:bold;padding:0 7px;font-size:17px}fieldset+fieldset:before{content:'↔';position:absolute;right:100%;top:45%;width:2.8vw;text-align:center;color:#888;font-size:22px}fieldset:nth-child(3):before{width:2.8vw}.group{display:grid;gap:9px;align-items:start}fieldset:nth-child(3) .group{grid-template-columns:1fr 1fr}fieldset:nth-child(3) article:only-child{grid-column:span 2}article{border:1px solid #ddd;border-radius:0;padding:12px;cursor:pointer;font-size:13px}article:hover,article:focus{border-color:#555;background:#fafafa}h3{font-size:16px;margin:0 0 7px}article p{color:#555}footer{margin-top:8px;padding-top:7px}article em{color:#933}article details{cursor:auto;margin-top:6px}summary{cursor:pointer;color:#666}.tip{margin-top:16px}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr;gap:12px}fieldset+fieldset:before{display:none}section{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){main,fieldset:nth-child(3) .group{grid-template-columns:1fr}section div{display:block;padding:8px}h1{font-size:22px}}
+@media print{@page{size:A4 landscape;margin:8mm}body{font-size:10px}main{display:grid;grid-template-columns:1fr 1fr 2.22fr 1fr;gap:10px;padding:8px}article{margin:0;padding:5px;font-size:10px}fieldset{padding:5px}h3,legend{font-size:12px}section{grid-template-columns:repeat(4,1fr)}h2{margin-top:5px}fieldset+fieldset:before{display:none}small,strong,em,#summary{font-size:10px}article details{display:none}}
+:root{--accent:#30675f;--paper:#f5f7f8;--ink:#243444;--card:#ffffff;--size:15px;--round:16px}
+body{background:var(--paper);color:var(--ink);max-width:1750px;font-size:var(--size);padding:2.5%}
+section,main,fieldset,article,dialog,#design{border-radius:var(--round);border-color:#8597a740}
+button,input,select,textarea{border-radius:calc(var(--round)*.65);border-color:#879bab66;color:#263744}button{padding:9px 15px}
+header,header small,small,article p,summary,.tip,#summary{color:inherit}header small,.tip,small,#summary{opacity:.8;font-size:.91em}
+h1{font-size:2em}h2{font-size:1.55em}h3,legend{font-size:1.1em}article,strong,em{font-size:1em}
+button:hover,.on,.primary{background:var(--accent);color:white}nav{border:0}nav button:nth-child(3){margin-left:auto}
+section{background:var(--card);overflow:hidden}section div{background:transparent}b{font-size:1.65em}b,strong,legend,#msg{color:var(--accent)}
+main{background:transparent;border:0;padding:0;gap:2%;grid-template-columns:1fr 1fr 2fr 1fr}
+fieldset{padding:12px;background:color-mix(in srgb,var(--accent) 5%,var(--paper));min-width:0}fieldset+fieldset:before,fieldset:nth-child(3):before{width:2vw;color:var(--accent)}
+article{background:var(--card);padding:14px;cursor:default;box-shadow:0 3px 9px #233a4806}article:hover,article:focus{background:var(--card);border-color:var(--accent)}
+body:not(.editor) .private,.editor #loginBtn,[hidden]{display:none!important}
+.editor article{cursor:pointer}#design{background:white;padding:18px;color:#293c4b;border:1px solid #ccd6df;margin:12px 0}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}#design input{width:100%}input[type=color]{height:40px;padding:4px}
+dialog{color:#263744;padding:26px}dialog input{width:100%}#auth{width:430px}#error{color:#a53f24}
+@media(max-width:1200px){main{grid-template-columns:1fr 1fr;gap:15px}fieldset+fieldset:before{display:none}section{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){main,fieldset:nth-child(3) .group{grid-template-columns:1fr}nav button:nth-child(3){margin-left:0}section div{padding:10px}}
+@media print{#design,.private{display:none!important}body{font-size:10px}main{grid-template-columns:1fr 1fr 2fr 1fr;gap:6px}article,fieldset{padding:5px}}
+main.dynamic{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}
+main.dynamic fieldset .group{grid-template-columns:1fr}
+main.dynamic fieldset:before{display:none}
+legend{max-width:100%;overflow-wrap:anywhere}
+#columnForm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+#columnForm input{width:min(100%,260px)}
+.addHere{width:100%;font-size:.9em;margin-top:12px}
+@media print{main.dynamic{grid-template-columns:repeat(3,1fr)}}
+.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 20px}.addHere{border:1px dashed var(--accent);color:var(--accent);background:transparent}.addHere:hover{color:white;background:var(--accent)}#columnForm input{width:100%}article{cursor:pointer;min-width:0}.copy{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;tab-size:4}.cap{display:block;color:var(--accent);font-size:.92em;font-weight:700;margin:14px 0 3px}
+article .copy{font-size:.94em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+article .copy:first-of-type{-webkit-line-clamp:4}
+#viewer{width:min(820px,94vw);max-height:90dvh;padding:0;background:white;border-radius:24px;box-shadow:0 18px 64px #13263640;overflow:hidden}
+#viewer[open]{display:flex;flex-direction:column}#viewer::backdrop{background:rgba(33,40,47,.44)}body:has(#viewer[open]){overflow:hidden}
+.bar{display:flex;align-items:center;gap:10px;padding:16px 5%;flex-wrap:wrap;border-block:1px solid #e6ebee}
+#vt{flex:1;overflow-wrap:anywhere;font-size:1.28em}#detail{overflow:auto;padding:4px 5% 22px;overscroll-behavior:contain}
+#detail .cap{font-size:1em;border-top:1px solid #e5eaed;padding-top:14px}
+#detail label{display:block;margin-top:12px}#detail textarea{width:100%;min-height:95px;white-space:pre-wrap}
+#progress{width:auto}#viewer .primary{margin-left:auto}#info{margin-top:14px;color:#526779}
+@media print{article .copy{display:block;overflow:visible}article button{display:none}}
+</style></head><body><div hidden id="gate" style="max-width:420px;margin:10vh auto;background:white;padding:32px;border-radius:20px;box-shadow:0 10px 40px #19324912"><strong>PRiSM　／　HANDOVER</strong><h1>交接看板</h1><form id="entry"><label>電子郵件<input style="width:100%" type="email" id="emailInput" required autocomplete="username"></label><label>密碼<input style="width:100%" id="passInput" type="password" required autocomplete="current-password"></label><button class="primary" style="width:100%;margin-top:20px">主管登入</button><button type="button" onclick="location.reload()">返回看板</button><p role="status" id="notice">請使用主管個人帳號</p></form></div><div id="board">
+<header><h1 id="brand"></h1><small id="subtitle"></small></header>
+<dialog id="viewer" aria-labelledby="vt"><div class="bar"><h3 id="vt"></h3><button aria-label="關閉" onclick="viewer.close()">✕</button></div>
+<div id="detail"><div id="info"></div><div id="full"></div><div id="extra"></div></div>
+<div class="bar"><label>進度 <select id="progress" onchange="needed()"></select></label><button class="private" onclick="viewer.close();edit(current)">編輯卡片</button><button class="primary" onclick="commit()">更新進度</button></div></dialog><nav><button onclick="tab(0)">對上｜主管決策</button><button onclick="tab(1)">對下｜團隊接手</button><button onclick="print()">列印</button><button class="private" onclick="settings()">設計看板</button><button onclick="dirty?sync(true):sync()">同步</button><button id="loginBtn" class="primary" onclick="if(!busy){gate.hidden=false;board.hidden=true;emailInput.focus()}">主管登入</button><button class="private" onclick="location.reload()">登出</button></nav>
+<label hidden id="importBox">首次匯入離線看板<input id="sourceFile" type="file" accept=".html"></label>
+<div id="design" hidden="" class="private"><h3>看板設計</h3><p>外觀套用到兩頁，欄名及頁面標題只修改目前頁面。調整後自動儲存。</p><div class="options" id="appearance"></div><div class="options" id="titles"></div>
+<button onclick="resetTheme()">還原預設外觀</button>  <button onclick="design.hidden=true">收起設定</button></div>
+<section id="stats"></section><h2 id="heading"></h2><p id="summary"></p>
+<aside><select id="filter" onchange="draw()"><option>全部事項</option><option>待指派</option><option>已卡關</option><option>已逾期</option><option>尚未完成</option><option>已完成</option></select><input id="q" placeholder="搜尋項目、主責或備援" oninput="draw()"><span id="msg"></span></aside>
+<dialog id="colDialog"><h3>新增欄位</h3><form id="columnForm"><input id="columnName" placeholder="輸入新欄名，例如「客訴追蹤」" aria-label="新欄名" required="" maxlength="60"><button class="primary">建立欄位</button><button type="button" onclick="colDialog.close()">取消</button><small>空欄可直接移除。有事項的欄位請先移轉卡片。</small></form></dialog>
+<div class="private actions"><button class="primary" onclick="columnName.value='';colDialog.showModal()">＋ 新增欄位</button><button onclick="edit(-1)">＋ 新增卡片</button><small>也可以在指定欄位下方直接新增卡片。</small></div><main id="cards"></main><p class="tip">點卡片看完整內容，所有人皆可更新進度。變更自動儲存。每 15 秒檢查更新，編輯時暫停接收。</p><dialog id="d"><form id="f"><h3>編輯交接事項</h3><div id="fields"></div><button class="on">套用變更</button> <button type="button" onclick="d.close()">取消</button> <button type="button" onclick="removeItem()">刪除</button></form></dialog>
+</div><script src="config.js"></script><script>
+let items=[]
+let v=0,i,dirty=false
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),late=x=>!!x.t&&x.s!='已完成'&&x.t<new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'}),count=fn=>items.filter(fn).length
+function tab(k){v=k;if(!design.hidden)settings();q.value='';filter.selectedIndex=0;draw()}
+function draw(){
+document.querySelectorAll('nav button').forEach((e,j)=>e.classList.toggle('on',j===v))
+stats.innerHTML=['主管待決策','團隊已完成','全案待指派','全案卡關或逾期'].map((h,j)=>'<div>'+h+'<b>'+[count(x=>!x.v&&x.s!='已完成'),count(x=>x.v&&x.s=='已完成')+' / '+count(x=>x.v),count(x=>!x.o),count(x=>late(x)||x.s=='已卡關')][j]+'</b></div>').join('')
+heading.textContent=cfg.heads[v]
+let risk=items.filter(x=>x.v&&(late(x)||x.s=='已卡關'))
+summary.textContent=v?'請填主責、備援與期限。卡關時請寫明需要誰協助及下一步。':'團隊需介入事項　'+(risk.map(x=>x.n+'（'+(x.o||'待指派')+'）').join('、')||'目前無已標記卡關或逾期事項，仍須核實進度。')
+let groups=cfg.cols[v]
+cards.classList.toggle('dynamic',groups.length!==4)
+let list=items.filter(x=>x.v===v&&Object.values(x).join(' ').toLowerCase().includes(q.value.toLowerCase())&&[true,!x.o,x.s=='已卡關',late(x),x.s!='已完成',x.s=='已完成'][filter.selectedIndex]).sort((a,b)=>(a.t||'9999').localeCompare(b.t||'9999'))
+cards.innerHTML=groups.map((g,k)=>`<fieldset><legend>${esc(g)}</legend><div class=group>${list.filter(x=>+x.g===k).map(x=>`<article tabindex=0 onclick="inspectCard(${items.indexOf(x)})" onkeydown="if(event.key==='Enter'&&event.target===this)inspectCard(${items.indexOf(x)})"><h3>${esc(x.n)}</h3>${blocks(x)}<footer><strong>${esc(x.s)} · ${esc(x.t.slice(5)||'未定期限')}</strong> <em>${late(x)?'逾期':''}</em><br>主責　${esc(x.o||'待指派')}<br>${v?'備援':'核定'}　${esc(x.b||'待確認')}</footer><button class=addHere>查看詳情與進度</button></article>`).join('')||'<small>無符合項目</small>'}</div><button class="private addHere" onclick="edit(-1,${k})">＋ 新增卡片</button></fieldset>`).join('')
+}
+let current
+function blocks(x){return Object.entries({a:'工作內容',c:'驗收標準',r:'決議、卡關原因或驗收紀錄與文件位置'}).map(([k,h])=>'<span class="cap">'+h+'</span><div class="copy">'+esc(x[k]||'尚未填寫')+'</div>').join('')}
+function inspectCard(j){
+current=j;let x=items[j];vt.textContent=x.n
+info.textContent='期限　'+(x.t||'未定')+'　 主責　'+(x.o||'待指派')+'　 '+(v?'備援':'核定人')+'　'+(x.b||'待確認')
+full.innerHTML=blocks(x)
+progress.innerHTML=['待確認','進行中','已卡關','待驗收','已完成'].map(z=>'<option>'+z+'</option>').join('')
+progress.value=x.s
+extra.innerHTML='<label>主責<input name=o></label><label>'+(v?'備援':'核定人')+'<input name=b></label><label><span></span><textarea name=r></textarea></label>'
+viewer.showModal();needed();detail.scrollTop=0
+}
+function needed(){
+extra.hidden=!editor;if(!editor)return
+let x=items[current],done=progress.value==='已完成',blocked=progress.value==='已卡關'
+extra.querySelector('span').textContent=done?'補充驗收紀錄':'補充卡關原因'
+for(let el of extra.querySelectorAll('input,textarea'))el.parentNode.hidden=el.name==='r'?!(done||blocked):true
+if(done||blocked)detail.scrollTop=detail.scrollHeight
+}
+async function commit(){
+if(!editor){
+ if(busy)return
+ if(items[current].s===progress.value)return viewer.close()
+ busy=true
+ const button=viewer.querySelector('.primary');button.disabled=true
+ const choice=progress.value
+ try{
+ let r=await api('/rest/v1/rpc/prism_guest',{known:rev,card_index:current,new_status:choice})
+ if(r.body){items=r.body.items;cfg=r.body.cfg}
+ rev=r.rev;draw();viewer.close();msg.textContent='進度已同步 · v'+rev
+ }catch(e){
+ if(e.message.includes('STALE')){viewer.close();alert('其他人剛更新過，請確認最新內容再操作');setTimeout(()=>sync(),0)}
+ else alert(e.message.includes('INCOMPLETE')?'請先由主管補齊兩位人員及驗收紀錄。':'無法確認更新結果，請重新整理查看。')
+ }finally{busy=false;button.disabled=false}
+ return
+}
+
+let x=items[current];if(progress.value==='已完成'&&(!x.o||!x.b))return alert('請先由主管編輯卡片，補齊兩位人員');let y={...x,s:progress.value}
+for(let el of extra.querySelectorAll('input,textarea')){
+if(el.parentNode.hidden)continue
+if(!el.value.trim()&&!x[el.name]?.trim()){alert('請填寫'+el.parentNode.textContent);el.focus();return}
+if(el.value.trim())y[el.name]=el.name==='r'?(x.r?x.r+'\n':'')+el.value:el.value.trim()
+}
+items[current]=y;viewer.close();draw();mark()
+}
+viewer.onclick=e=>{if(e.target===viewer&& !viewer.matches(':hover'))viewer.close()}
+function edit(j,col=0){if(!editor)return;i=j;f.querySelector('h3').textContent=j<0?'新增卡片':'編輯卡片';f.querySelector('.on').textContent=j<0?'建立卡片':'儲存變更';f.querySelector('button:last-child').hidden=j<0;let x=items[i]||{s:'待確認',g:col};fields.innerHTML='<label>所屬欄位<select name=g>'+Array.from(cards.querySelectorAll('legend'),(el,k)=>'<option value="'+k+'" '+(k==x.g?'selected':'')+'>' +esc(el.textContent)+'</option>').join('')+'</select></label>'+Object.entries({n:'卡片標題（必填）',t:'期限',o:'主責',b:v?'備援':'核定人',a:'工作內容',c:'驗收標準',s:'進度',r:'決議、卡關原因或驗收紀錄與文件位置'}).map(([k,h])=>'<label>'+h+(k=='s'?'<select name=s>'+['待確認','進行中','已卡關','待驗收','已完成'].map(z=>'<option '+(x.s==z?'selected':'')+'>'+z+'</option>').join('')+'</select>':'acr'.includes(k)?'<textarea name='+k+'>\n'+esc(x[k]||'')+'</textarea>':'<input name='+k+(k=='n'?' required':'')+' type='+(k=='t'?'date':'text')+' value="'+esc(x[k]||'')+'">')+'</label>').join('');d.showModal();fields.querySelector("[name=n]").focus()}
+function change(){mark();d.close();draw()}
+f.onsubmit=e=>{e.preventDefault();let x={v};for(let [k,y] of new FormData(f))x[k]='acr'.includes(k)?y:y.trim();if(!x.n)return alert('請填卡片標題');if(x.s=='已完成'&&(!x.o||!x.b||!x.r.trim()))return alert('請補齊兩位人員及簽收紀錄');if(x.s=='已卡關'&&!x.r.trim())return alert('請記錄卡關原因');if(i<0){filter.selectedIndex=0;q.value=''}items[i<0?items.length:i]=x;change();cards.children[+x.g].scrollIntoView({block:'nearest'})}
+function removeItem(){if(i>=0&&confirm('確定刪除此事項？')){items.splice(i,1);change()}}
+const defaults={accent:'#30675f',paper:'#f5f7f8',ink:'#243444',card:'#ffffff',size:15,round:16}
+let cfg={theme:{...defaults},title:'PRiSM',sub:'交接看板',heads:['主管決策','團隊接手'],cols:[['待處理'],['待處理']]},editor=false
+function applyTheme(){
+for(let [k,val] of Object.entries(cfg.theme))document.documentElement.style.setProperty('--'+k,val+(['size','round'].includes(k)?'px':''))
+brand.textContent=cfg.title;subtitle.textContent=cfg.sub
+}
+
+function settings(){
+if(!editor)return
+design.hidden=false;appearance.replaceChildren();titles.replaceChildren()
+function control(box,label,obj,key,type='text',min,max){
+let l=document.createElement('label'),el=document.createElement('input')
+el.type=type;if(max){el.min=min;el.max=max}
+el.value=obj[key];l.append(label,el);box.append(l)
+el.oninput=()=>{if(!editor)return;obj[key]=max?+el.value:el.value;mark();applyTheme();draw()}
+}
+for(let [k,n] of Object.entries({accent:'主色',paper:'背景',ink:'文字',card:'卡片底色'}))control(appearance,n,cfg.theme,k,'color')
+control(appearance,'字體大小 12–21 px',cfg.theme,'size','range',12,21)
+control(appearance,'圓角 0–30 px',cfg.theme,'round','range',0,30)
+control(titles,'看板標題',cfg,'title');control(titles,'副標題／日期',cfg,'sub');control(titles,'頁面標題',cfg.heads,v)
+columnName.value=''
+cfg.cols[v].forEach((_,k)=>{
+control(titles,'第 '+(k+1)+' 欄',cfg.cols[v],k)
+let box=titles.lastElementChild,bar=document.createElement('div')
+function action(name,delta,disabled){
+let btn=document.createElement('button');btn.textContent=name;btn.disabled=disabled
+btn.onclick=e=>{e.preventDefault();if(!editor)return
+let cols=cfg.cols[v],order=cols.map((_,i)=>i)
+if(delta===0){
+if(cols.length<2||items.some(x=>x.v===v&&+x.g===k))return alert('請保留至少一欄，並先將欄內事項移至其他欄位。')
+if(!confirm('移除空欄「'+cols[k]+'」？'))return
+order.splice(k,1)
+}else{let j=k+delta;order[k]=j;order[j]=k}
+items.filter(x=>x.v===v).forEach(x=>x.g=order.indexOf(+x.g))
+cfg.cols[v]=order.map(n=>cols[n]);mark();settings();draw()}
+bar.append(btn)}
+action('←',-1,k===0);action('→',1,k===cfg.cols[v].length-1);action('移除',0,false);box.append(bar)
+})
+}
+columnForm.onsubmit=e=>{
+e.preventDefault();if(!editor)return
+let name=columnName.value.trim()
+if(!name||cfg.cols[v].some(n=>n.trim()===name))return alert('請填寫不重複的欄名')
+cfg.cols[v].push(name);colDialog.close();mark();if(!design.hidden)settings();draw()
+cards.lastElementChild.scrollIntoView({block:'nearest'})
+}
+function resetTheme(){if(editor){cfg.theme={...defaults};applyTheme();settings();mark()}}
+let refreshKey='',expires=0,token='',rev=-1,busy=false,timer,seq=0,paused=false
+async function api(path,obj){
+const res=await fetch(PROJECT+path,{method:'POST',headers:{apikey:PUBLISHABLE,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(obj),signal:AbortSignal.timeout(15000)})
+const result=await res.json()
+if(!res.ok)throw Error(result.message||'登入失敗')
+return result
+}
+function mark(){dirty=true;seq++;msg.textContent='儲存中…';clearTimeout(timer);timer=setTimeout(()=>sync(true),550)}
+async function sync(write=false){
+if(PUBLISHABLE.includes('REPLACE'))return msg.textContent='請先設定 config.js';if(!gate.hidden&&!token)return;if(paused||(!write&&(dirty||document.querySelector('dialog[open]')||!design.hidden)))return
+if(busy){if(write)setTimeout(()=>sync(true),350);return}
+busy=true
+let stamp=seq
+try{
+if(refreshKey && Date.now()>expires){
+let updated=await api('/auth/v1/token?grant_type=refresh_token',{refresh_token:refreshKey})
+useSession(updated)
+}
+let r=token?await api('/rest/v1/rpc/prism_manager',{known:rev,payload:write?{cfg,items}:null}):await api('/rest/v1/rpc/prism_guest',{known:rev})
+if(!write&&(stamp!==seq||document.querySelector('dialog[open]')||!design.hidden))return
+editor=r.manager;document.body.classList.toggle('editor',editor)
+if(r.body){cfg=r.body.cfg;items=r.body.items;applyTheme();draw()}
+rev=r.rev
+if(write&&stamp===seq)dirty=false
+if(!dirty)msg.textContent=(editor?'主管':'訪客')+' · '+(rev?'已同步 v'+rev:'尚無資料，請主管匯入原檔')
+importBox.hidden=!editor||rev!==0
+gate.hidden=true;board.hidden=false
+}catch(e){
+let conflict=e.message.includes('STALE')
+if(conflict)paused=true
+let warning=conflict?'其他人已更新。請先複製變更，再重新整理，避免覆蓋。':e.message.includes('NO_ACCESS')?'此帳號尚未獲授權':'連線或授權失敗，請檢查設定或重新登入'
+msg.textContent=(dirty?'尚未儲存。':'')+warning
+if(!gate.hidden){notice.textContent=warning;token=refreshKey=''}else if(write)alert(msg.textContent)
+}finally{busy=false}
+}
+function useSession(session){
+token=session.access_token;refreshKey=session.refresh_token;expires=Date.now()+1000*(session.expires_in-90)
+}
+entry.onsubmit=async e=>{
+e.preventDefault()
+if(PUBLISHABLE.includes('REPLACE'))return notice.textContent='請先設定 config.js'
+notice.textContent='連線中…'
+try{
+token=''
+let session=await api('/auth/v1/token?grant_type=password',{email:emailInput.value.trim(),password:passInput.value})
+passInput.value='';useSession(session)
+await sync()
+}catch{notice.textContent='登入失敗，請檢查帳密與專案設定'}
+}
+sourceFile.onchange=async()=>{
+if(!editor||rev!==0||!sourceFile.files.length)return
+try{
+let html=await sourceFile.files[0].text()
+let blob=JSON.parse(html.match(/<script[^>]*id=["']?data["']?[^>]*>([\s\S]*?)<\/script>/i)[1])
+let {theme,title,sub,heads,cols}=blob.cfg
+if(!Array.isArray(blob.items)||!cols||!heads||!theme)throw Error()
+if(!confirm('將公開 '+blob.items.length+' 張卡片，任何人都可閱讀全文及更新進度。已確認可公開？'))return
+cfg={theme,title,sub,heads,cols};items=blob.items;applyTheme();draw();mark()
+}catch{alert('請選擇原始 PRiSM 主管交接 HTML')}
+}
+setInterval(()=>sync(),15000)
+onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+applyTheme();tab(0);sync()
+</script></body></html>
